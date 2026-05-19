@@ -1,0 +1,83 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Invoice>
+  <Header>
+    <Exporter>
+      <Name>Mira Alloy Steels Private Limited</Name>
+      <AddressLine1>123, Sathy Road</AddressLine1>
+      <AddressLine2>Kurumbapalayam</AddressLine2>
+      <City>Coimbatore</City>
+      <PostalCode>641107</PostalCode>
+      <Country>India</Country>
+      <IEC>3205026951</IEC>
+      <GSTIN>33AAICS1449J1Z9</GSTIN>
+      <PAN>AAICS1449J</PAN>
+      <CIN>U21012TZ2003PTC010672</CIN>
+    </Exporter>
+    <InvoiceNo>26273001</InvoiceNo>
+    <InvoiceDate>2026-04-01</InvoiceDate>
+    <BuyersOrderNo>24/247</BuyersOrderNo>
+    <BuyersOrderDate>2025-03-08</BuyersOrderDate>
+    <Consignee>
+      <Name>AMPO ARABIA INDUSTRIAL COMPANY</Name>
+      <AddressLine1>ST.86, 2ND INDUSTRIAL CITY</AddressLine1>
+      <City>DAMMAM</City>
+      <PostalCode>31952</PostalCode>
+      <Country>SAUDI ARABIA</Country>
+    </Consignee>
+    <Shipment>
+      <PreCarriageBy>BY ROAD</PreCarriageBy>
+      <PlaceOfReceipt>COIMBATORE</PlaceOfReceipt>
+      <VesselOrFlight>AIR / SEA</VesselOrFlight>
+      <PortOfLoading>Nhava Sheva</PortOfLoading>
+      <CountryOfOrigin>INDIA</CountryOfOrigin>
+      <PortOfDischarge>DAMMAM</PortOfDischarge>
+      <FinalDestination>SAUDI ARABIA</FinalDestination>
+      <ShipmentTerms>Ex-Works</ShipmentTerms>
+      <PaymentTerms>16 Days</PaymentTerms>
+    </Shipment>
+    <BankDetails>
+      <Beneficiary>MIRA ALLOY STEELS PRIVATE LIMITED</Beneficiary>
+      <BankName>THE HSBC COIMBATORE BRANCH</BankName>
+      <Swift>HSBCINBB</Swift>
+      <AccountNo>115-242570-001</AccountNo>
+    </BankDetails>
+    <Totals>
+      <Currency>INR</Currency>
+      <TotalInvoiceValue>73062</TotalInvoiceValue>
+      <IGSTPercent>18</IGSTPercent>
+      <IGSTAmount>13151</IGSTAmount>
+    </Totals>
+    <Packing>
+      <NoOfPackages>1</NoOfPackages>
+      <PackageType>Plywood Box</PackageType>
+      <BoxSize>21x21x25</BoxSize>
+      <NetBoxWeightKgs>22</NetBoxWeightKgs>
+    </Packing>
+  </Header>
+  <Lines>
+    <Line>
+      <SrNo>1</SrNo>
+      <PONo>24/247</PONo>
+      <POS>1</POS>
+      <FPNo>AB0481</FPNo>
+      <CustomerPartNo>CUERPO B.L.2.6".1-14AC-V1-F</CustomerPartNo>
+      <Description>6" CL 300 BV BODY</Description>
+      <Grade>WCB</Grade>
+      <Qty>1</Qty>
+      <Unit>Nos</Unit>
+      <UnitWeightKgs>86</UnitWeightKgs>
+    </Line>
+    <Line>
+      <SrNo>2</SrNo>
+      <PONo>24/247</PONo>
+      <POS>1</POS>
+      <FPNo>AB0244</FPNo>
+      <CustomerPartNo>ADAPTADOR B.L.2.6".1A-14AC-V1-F</CustomerPartNo>
+      <Description>6" 300 ADAPTER</Description>
+      <Grade>WCB</Grade>
+      <Qty>1</Qty>
+      <Unit>Nos</Unit>
+      <UnitWeightKgs>67</UnitWeightKgs>
+    </Line>
+  </Lines>
+</Invoice>

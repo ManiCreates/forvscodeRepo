@@ -1,0 +1,34 @@
+﻿ <Tablix Name="Tablix_WorkOrder">
+  <TablixRowHierarchy>
+    <TablixMembers>
+
+      <!-- 🔹 DOCUMENT GROUP -->
+      <TablixMember>
+        <Group Name="GrpDocumentNo">
+          <GroupExpressions>
+            <GroupExpression>=Fields!Document_No.Value</GroupExpression>
+          </GroupExpressions>
+          <PageBreak>
+            <BreakLocation>Between</BreakLocation>
+          </PageBreak>
+        </Group>
+        <RepeatOnNewPage>true</RepeatOnNewPage>
+        <KeepWithGroup>After</KeepWithGroup>
+        <FixedData>true</FixedData>
+
+        <!-- 🔹 GROUP HEADER (REPORT HEADER) -->
+        <TablixMembers>
+          <TablixMember>
+            <KeepWithGroup>After</KeepWithGroup>
+            <RepeatOnNewPage>true</RepeatOnNewPage>
+            <FixedData>true</FixedData>
+          </TablixMember>
+
+          <!-- 🔹 DETAIL ROW -->
+          <TablixMember />
+        </TablixMembers>
+
+      </TablixMember>
+
+    </TablixMembers>
+  </TablixRowHierarchy>

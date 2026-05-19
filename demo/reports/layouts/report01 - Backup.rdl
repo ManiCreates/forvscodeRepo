@@ -1,0 +1,162 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Tablix Name="ECNMatrix">
+  <TablixBody>
+    <TablixColumns>
+      <TablixColumn>
+        <Width>3cm</Width>
+      </TablixColumn>
+      <TablixColumn>
+        <Width>2.5cm</Width>
+      </TablixColumn>
+      <TablixColumn>
+        <Width>2cm</Width>
+      </TablixColumn>
+    </TablixColumns>
+    <TablixRows>
+      <!-- Header Row -->
+      <TablixRow>
+        <Height>0.6cm</Height>
+        <TablixCells>
+          <TablixCell>
+            <CellContents>
+              <Textbox Name="HdrItemNo">
+                <Value>Item No.</Value>
+                <Style>
+                  <FontWeight>Bold</FontWeight>
+                </Style>
+              </Textbox>
+            </CellContents>
+          </TablixCell>
+          <TablixCell>
+            <CellContents>
+              <Textbox Name="HdrRevision">
+                <Value>Revision</Value>
+                <Style>
+                  <FontWeight>Bold</FontWeight>
+                </Style>
+              </Textbox>
+            </CellContents>
+          </TablixCell>
+          <TablixCell>
+            <CellContents>
+              <Textbox Name="HdrBin">
+                <Value>=Fields!BinCode.Value</Value>
+                <Style>
+                  <FontWeight>Bold</FontWeight>
+                </Style>
+              </Textbox>
+            </CellContents>
+          </TablixCell>
+        </TablixCells>
+      </TablixRow>
+      <!-- Data Row -->
+      <TablixRow>
+        <Height>0.6cm</Height>
+        <TablixCells>
+          <TablixCell>
+            <CellContents>
+              <Textbox Name="ItemNo">
+                <Value>=Fields!ItemNo.Value</Value>
+              </Textbox>
+            </CellContents>
+          </TablixCell>
+          <TablixCell>
+            <CellContents>
+              <Textbox Name="Revision">
+                <Value>=Fields!Revision.Value</Value>
+              </Textbox>
+            </CellContents>
+          </TablixCell>
+          <TablixCell>
+            <CellContents>
+              <Textbox Name="Qty">
+                <Value>=Sum(Fields!Quantity.Value)</Value>
+                <Style>
+                  <TextAlign>Right</TextAlign>
+                </Style>
+              </Textbox>
+            </CellContents>
+          </TablixCell>
+        </TablixCells>
+      </TablixRow>
+    </TablixRows>
+  </TablixBody>
+  <!-- ROW GROUPS -->
+  <TablixRowHierarchy>
+    <TablixMembers>
+      <!-- Item Group -->
+      <TablixMember>
+        <Group Name="GrpItem">
+          <GroupExpressions>
+            <GroupExpression>=Fields!ItemNo.Value</GroupExpression>
+          </GroupExpressions>
+        </Group>
+        <SortExpressions>
+          <SortExpression>
+            <Value>=Fields!ItemNo.Value</Value>
+          </SortExpression>
+        </SortExpressions>
+        <TablixMembers>
+          <!-- Revision Group -->
+          <TablixMember>
+            <Group Name="GrpRevision">
+              <GroupExpressions>
+                <GroupExpression>=Fields!Revision.Value</GroupExpression>
+              </GroupExpressions>
+            </Group>
+            <SortExpressions>
+              <SortExpression>
+                <Value>=Fields!Revision.Value</Value>
+              </SortExpression>
+            </SortExpressions>
+          </TablixMember>
+        </TablixMembers>
+      </TablixMember>
+    </TablixMembers>
+  </TablixRowHierarchy>
+  <!-- COLUMN GROUP -->
+  <TablixColumnHierarchy>
+    <TablixMembers>
+      <TablixMember>
+        <Group Name="GrpBin">
+          <GroupExpressions>
+            <GroupExpression>=Fields!BinCode.Value</GroupExpression>
+          </GroupExpressions>
+        </Group>
+        <SortExpressions>
+          <SortExpression>
+            <Value>=Fields!BinCode.Value</Value>
+          </SortExpression>
+        </SortExpressions>
+      </TablixMember>
+    </TablixMembers>
+  </TablixColumnHierarchy>
+  <DataSets>
+    <DataSet Name="DataSet_Result">
+      <Fields>
+        <Field Name="No_">
+          <DataField>No_</DataField>
+        </Field>
+        <Field Name="Status">
+          <DataField>Status</DataField>
+        </Field>
+        <Field Name="FromDate">
+          <DataField>FromDate</DataField>
+        </Field>
+        <Field Name="ToDate">
+          <DataField>ToDate</DataField>
+        </Field>
+        <Field Name="LineNo_">
+          <DataField>LineNo_</DataField>
+        </Field>
+        <Field Name="Line_No_">
+          <DataField>Line_No_</DataField>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>DataSource</DataSourceName>
+        <CommandText />
+      </Query>
+    </DataSet>
+  </DataSets>
+</Tablix>

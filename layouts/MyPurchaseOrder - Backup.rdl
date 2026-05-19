@@ -1,0 +1,323 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2008/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <AutoRefresh>0</AutoRefresh>
+  <Body>
+    <ReportItems>
+      <!-- HEADER TABLIX: Repeats on each page; contains fields up to Port of Discharge -->
+      <Tablix Name="HeaderTablix">
+        <TablixBody>
+          <TablixColumns>
+            <TablixColumn><Width>7.5in</Width></TablixColumn>
+          </TablixColumns>
+          <TablixRows>
+            <TablixRow>
+              <Height>1.3in</Height>
+              <TablixCells>
+                <TablixCell>
+                  <CellContents>
+                    <Rectangle Name="HeaderRectangle">
+                      <ReportItems>
+                        <Textbox Name="Exporter">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!Name.Value & "
+" & Fields!AddressLine1.Value & ", " & Fields!AddressLine2.Value & ", " & Fields!City.Value & " - " & Fields!PostalCode.Value & ", " & Fields!Country.Value</Value>
+                                  <Style>
+                                    <FontSize>9pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Left>0in</Left>
+                          <Top>0in</Top>
+                          <Width>7.5in</Width>
+                          <Height>0.25in</Height>
+                          <Style />
+                        </Textbox>
+                        <Textbox Name="InvoiceInfo">
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>="Invoice No: " & ReportItems!InvoiceNo.Value & "    Date: " & ReportItems!InvoiceDateFormatted.Value</Value>
+                                  <Style>
+                                    <FontSize>9pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Top>0.3in</Top>
+                          <Left>0in</Left>
+                          <Width>7.5in</Width>
+                          <Height>0.2in</Height>
+                        </Textbox>
+                        <Textbox Name="InvoiceNo">
+                          <Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!InvoiceNo.Value</Value></TextRun></TextRuns></Paragraph></Paragraphs>
+                          <Visibility><Hidden>true</Hidden></Visibility>
+                        </Textbox>
+                        <Textbox Name="InvoiceDateFormatted">
+                          <Paragraphs><Paragraph><TextRuns><TextRun><Value>=Format(Fields!InvoiceDate.Value, "dd-MMM-yyyy")</Value></TextRun></TextRuns></Paragraph></Paragraphs>
+                          <Visibility><Hidden>true</Hidden></Visibility>
+                        </Textbox>
+                        <Textbox Name="BuyerOrder">
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>="Buyer Order: " & Fields!BuyersOrderNo.Value & "  Dt: " & Format(Fields!BuyersOrderDate.Value, "dd-MMM-yyyy")</Value>
+                                  <Style>
+                                    <FontSize>9pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Top>0.55in</Top>
+                          <Left>0in</Left>
+                          <Width>7.5in</Width>
+                          <Height>0.2in</Height>
+                        </Textbox>
+                        <Textbox Name="Consignee">
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>="Consignee: " & Fields!Consignee_Name.Value & ", " & Fields!Consignee_AddressLine1.Value & ", " & Fields!Consignee_City.Value & " " & Fields!Consignee_PostalCode.Value & ", " & Fields!Consignee_Country.Value</Value>
+                                  <Style>
+                                    <FontSize>9pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Top>0.8in</Top>
+                          <Left>0in</Left>
+                          <Width>7.5in</Width>
+                          <Height>0.2in</Height>
+                        </Textbox>
+                        <Textbox Name="ShipmentLine1">
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>="Pre-Carriage: " & Fields!PreCarriageBy.Value & "; Place of Receipt: " & Fields!PlaceOfReceipt.Value & "; Vessel/Flight: " & Fields!VesselOrFlight.Value</Value>
+                                  <Style>
+                                    <FontSize>9pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Top>1.05in</Top>
+                          <Left>0in</Left>
+                          <Width>7.5in</Width>
+                          <Height>0.2in</Height>
+                        </Textbox>
+                        <Textbox Name="ShipmentLine2">
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>="Port of Loading: " & Fields!PortOfLoading.Value & "; Port of Discharge: " & Fields!PortOfDischarge.Value</Value>
+                                  <Style>
+                                    <FontSize>9pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Top>1.25in</Top>
+                          <Left>0in</Left>
+                          <Width>7.5in</Width>
+                          <Height>0.2in</Height>
+                        </Textbox>
+                      </ReportItems>
+                      <KeepTogether>true</KeepTogether>
+                      <Style>
+                        <Border>
+                          <Style>None</Style>
+                        </Border>
+                      </Style>
+                    </Rectangle>
+                  </CellContents>
+                </TablixCell>
+              </TablixCells>
+            </TablixRow>
+          </TablixRows>
+        </TablixBody>
+        <TablixColumnHierarchy>
+          <TablixMembers>
+            <TablixMember />
+          </TablixMembers>
+        </TablixColumnHierarchy>
+        <TablixRowHierarchy>
+          <TablixMembers>
+            <TablixMember>
+              <KeepWithGroup>None</KeepWithGroup>
+              <RepeatOnNewPage>true</RepeatOnNewPage>
+              <KeepTogether>true</KeepTogether>
+              <Group Name="HeaderGroup">
+                <GroupExpressions>
+                  <GroupExpression>=1</GroupExpression>
+                </GroupExpressions>
+              </Group>
+            </TablixMember>
+          </TablixMembers>
+        </TablixRowHierarchy>
+        <DataSetName>HeaderDataSet</DataSetName>
+        <Top>0.2in</Top>
+        <Left>0.2in</Left>
+        <Height>1.3in</Height>
+        <Width>7.5in</Width>
+        <ZIndex>1</ZIndex>
+        <Style />
+      </Tablix>
+
+      <!-- LINE ITEMS TABLIX -->
+      <Tablix Name="LinesTablix">
+        <TablixBody>
+          <TablixColumns>
+            <TablixColumn><Width>0.4in</Width></TablixColumn>
+            <TablixColumn><Width>1.8in</Width></TablixColumn>
+            <TablixColumn><Width>2.8in</Width></TablixColumn>
+            <TablixColumn><Width>0.8in</Width></TablixColumn>
+            <TablixColumn><Width>0.6in</Width></TablixColumn>
+            <TablixColumn><Width>0.7in</Width></TablixColumn>
+          </TablixColumns>
+          <TablixRows>
+            <!-- Header Row for Lines -->
+            <TablixRow>
+              <Height>0.24in</Height>
+              <TablixCells>
+                <TablixCell><CellContents><Textbox Name="HdrSr"><Paragraphs><Paragraph><TextRuns><TextRun><Value>Sr</Value><Style><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns></Paragraph></Paragraphs><Style><Border><Style>Solid</Style></Border></Style></Textbox></CellContents></TablixCell>
+                <TablixCell><CellContents><Textbox Name="HdrPart"><Paragraphs><Paragraph><TextRuns><TextRun><Value>Part No</Value><Style><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns></Paragraph></Paragraphs><Style><Border><Style>Solid</Style></Border></Style></Textbox></CellContents></TablixCell>
+                <TablixCell><CellContents><Textbox Name="HdrDesc"><Paragraphs><Paragraph><TextRuns><TextRun><Value>Description</Value><Style><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns></Paragraph></Paragraphs><Style><Border><Style>Solid</Style></Border></Style></Textbox></CellContents></TablixCell>
+                <TablixCell><CellContents><Textbox Name="HdrGrade"><Paragraphs><Paragraph><TextRuns><TextRun><Value>Grade</Value><Style><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns></Paragraph></Paragraphs><Style><Border><Style>Solid</Style></Border></Style></Textbox></CellContents></TablixCell>
+                <TablixCell><CellContents><Textbox Name="HdrQty"><Paragraphs><Paragraph><TextRuns><TextRun><Value>Qty</Value><Style><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns></Paragraph></Paragraphs><Style><Border><Style>Solid</Style></Border></Style></Textbox></CellContents></TablixCell>
+                <TablixCell><CellContents><Textbox Name="HdrWt"><Paragraphs><Paragraph><TextRuns><TextRun><Value>Unit Wt (Kg)</Value><Style><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns></Paragraph></Paragraphs><Style><Border><Style>Solid</Style></Border></Style></Textbox></CellContents></TablixCell>
+              </TablixCells>
+            </TablixRow>
+            <!-- Detail Row -->
+            <TablixRow>
+              <Height>0.22in</Height>
+              <TablixCells>
+                <TablixCell><CellContents><Textbox Name="DtlSr"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!SrNo.Value</Value></TextRun></TextRuns></Paragraph></Paragraphs><Style><Border><Style>Solid</Style></Border></Style></Textbox></CellContents></TablixCell>
+                <TablixCell><CellContents><Textbox Name="DtlPart"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!CustomerPartNo.Value</Value></TextRun></TextRuns></Paragraph></Paragraphs><Style><Border><Style>Solid</Style></Border></Style></Textbox></CellContents></TablixCell>
+                <TablixCell><CellContents><Textbox Name="DtlDesc"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!Description.Value</Value></TextRun></TextRuns></Paragraph></Paragraphs><Style><Border><Style>Solid</Style></Border></Style></Textbox></CellContents></TablixCell>
+                <TablixCell><CellContents><Textbox Name="DtlGrade"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!Grade.Value</Value></TextRun></TextRuns></Paragraph></Paragraphs><Style><Border><Style>Solid</Style></Border></Style></Textbox></CellContents></TablixCell>
+                <TablixCell><CellContents><Textbox Name="DtlQty"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!Qty.Value</Value></TextRun></TextRuns></Paragraph></Paragraphs><Style><Border><Style>Solid</Style></Border></Style></Textbox></CellContents></TablixCell>
+                <TablixCell><CellContents><Textbox Name="DtlWt"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!UnitWeightKgs.Value</Value></TextRun></TextRuns></Paragraph></Paragraphs><Style><Border><Style>Solid</Style></Border></Style></Textbox></CellContents></TablixCell>
+              </TablixCells>
+            </TablixRow>
+          </TablixRows>
+        </TablixBody>
+        <TablixColumnHierarchy>
+          <TablixMembers>
+            <TablixMember />
+            <TablixMember />
+            <TablixMember />
+            <TablixMember />
+            <TablixMember />
+            <TablixMember />
+          </TablixMembers>
+        </TablixColumnHierarchy>
+        <TablixRowHierarchy>
+          <TablixMembers>
+            <TablixMember>
+              <KeepWithGroup>After</KeepWithGroup>
+              <RepeatOnNewPage>true</RepeatOnNewPage>
+            </TablixMember>
+            <TablixMember>
+              <Group Name="DetailGroup">
+                <GroupExpressions>
+                  <GroupExpression>=Fields!SrNo.Value</GroupExpression>
+                </GroupExpressions>
+              </Group>
+            </TablixMember>
+          </TablixMembers>
+        </TablixRowHierarchy>
+        <DataSetName>LinesDataSet</DataSetName>
+        <Top>1.7in</Top>
+        <Left>0.2in</Left>
+        <Height>0.5in</Height>
+        <Width>7.1in</Width>
+        <ZIndex>2</ZIndex>
+        <Style />
+      </Tablix>
+    </ReportItems>
+    <Height>6in</Height>
+    <Style />
+  </Body>
+  <Width>8.27in</Width>
+  <Page>
+    <LeftMargin>0.3in</LeftMargin>
+    <RightMargin>0.3in</RightMargin>
+    <TopMargin>0.3in</TopMargin>
+    <BottomMargin>0.3in</BottomMargin>
+    <Style />
+  </Page>
+  <DataSources>
+    <DataSource Name="InvoiceData">
+      <ConnectionProperties>
+        <DataProvider>System.Xml</DataProvider>
+        <ConnectString>XML</ConnectString>
+      </ConnectionProperties>
+      <rd:DataSourceID>6a1a6d61-1f9a-4b4f-9a2c-e0f5c9c2ec0a</rd:DataSourceID>
+    </DataSource>
+  </DataSources>
+  <DataSets>
+    <DataSet Name="HeaderDataSet">
+      <Query>
+        <DataSourceName>InvoiceData</DataSourceName>
+        <CommandText>/Invoice/Header</CommandText>
+      </Query>
+      <Fields>
+        <Field Name="Name"><DataField>Exporter/Name</DataField></Field>
+        <Field Name="AddressLine1"><DataField>Exporter/AddressLine1</DataField></Field>
+        <Field Name="AddressLine2"><DataField>Exporter/AddressLine2</DataField></Field>
+        <Field Name="City"><DataField>Exporter/City</DataField></Field>
+        <Field Name="PostalCode"><DataField>Exporter/PostalCode</DataField></Field>
+        <Field Name="Country"><DataField>Exporter/Country</DataField></Field>
+        <Field Name="InvoiceNo"><DataField>InvoiceNo</DataField></Field>
+        <Field Name="InvoiceDate"><DataField>InvoiceDate</DataField></Field>
+        <Field Name="BuyersOrderNo"><DataField>BuyersOrderNo</DataField></Field>
+        <Field Name="BuyersOrderDate"><DataField>BuyersOrderDate</DataField></Field>
+        <Field Name="Consignee_Name"><DataField>Consignee/Name</DataField></Field>
+        <Field Name="Consignee_AddressLine1"><DataField>Consignee/AddressLine1</DataField></Field>
+        <Field Name="Consignee_City"><DataField>Consignee/City</DataField></Field>
+        <Field Name="Consignee_PostalCode"><DataField>Consignee/PostalCode</DataField></Field>
+        <Field Name="Consignee_Country"><DataField>Consignee/Country</DataField></Field>
+        <Field Name="PreCarriageBy"><DataField>Shipment/PreCarriageBy</DataField></Field>
+        <Field Name="PlaceOfReceipt"><DataField>Shipment/PlaceOfReceipt</DataField></Field>
+        <Field Name="VesselOrFlight"><DataField>Shipment/VesselOrFlight</DataField></Field>
+        <Field Name="PortOfLoading"><DataField>Shipment/PortOfLoading</DataField></Field>
+        <Field Name="PortOfDischarge"><DataField>Shipment/PortOfDischarge</DataField></Field>
+      </Fields>
+    </DataSet>
+    <DataSet Name="LinesDataSet">
+      <Query>
+        <DataSourceName>InvoiceData</DataSourceName>
+        <CommandText>/Invoice/Lines/Line</CommandText>
+      </Query>
+      <Fields>
+        <Field Name="SrNo"><DataField>SrNo</DataField></Field>
+        <Field Name="CustomerPartNo"><DataField>CustomerPartNo</DataField></Field>
+        <Field Name="Description"><DataField>Description</DataField></Field>
+        <Field Name="Grade"><DataField>Grade</DataField></Field>
+        <Field Name="Qty"><DataField>Qty</DataField></Field>
+        <Field Name="UnitWeightKgs"><DataField>UnitWeightKgs</DataField></Field>
+      </Fields>
+    </DataSet>
+  </DataSets>
+  <rd:ReportUnitType>Inch</rd:ReportUnitType>
+  <rd:ReportID>d968b9d6-54c8-4e8c-aec0-4b9852649b74</rd:ReportID>
+</Report>

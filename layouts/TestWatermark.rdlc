@@ -1,0 +1,255 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition"
+        xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <AutoRefresh>0</AutoRefresh>
+
+  <!-- ======= (Stub) DataSource & DataSet so the file opens. Replace these later. ======= -->
+  <DataSources>
+    <DataSource Name="DataSource">
+      <ConnectionProperties>
+        <DataProvider>SQL</DataProvider>
+        <ConnectString></ConnectString>
+      </ConnectionProperties>
+      <rd:SecurityType>None</rd:SecurityType>
+    </DataSource>
+  </DataSources>
+  <DataSets>
+    <DataSet Name="DataSet_Result">
+      <Query>
+        <DataSourceName>DataSource</DataSourceName>
+        <CommandText></CommandText>
+      </Query>
+      <Fields>
+        <!-- Add/replace fields as you wire up the report -->
+        <Field Name="ItemNo"><DataField>ItemNo</DataField></Field>
+        <Field Name="Description"><DataField>Description</DataField></Field>
+        <Field Name="Quantity"><DataField>Quantity</DataField></Field>
+        <Field Name="UnitPrice"><DataField>UnitPrice</DataField></Field>
+        <Field Name="LineAmount"><DataField>LineAmount</DataField></Field>
+      </Fields>
+    </DataSet>
+  </DataSets>
+
+  <!-- ======= Page/Section ======= -->
+  <ReportSections>
+    <ReportSection>
+      <Body>
+        <ReportItems>
+          <!-- ===================== MASTER TABLIX ===================== -->
+          <Tablix Name="InvoiceTable">
+            <TablixBody>
+              <TablixColumns>
+                <!-- Adjust widths as you like -->
+                <TablixColumn><Width>1.20in</Width></TablixColumn>
+                <TablixColumn><Width>1.20in</Width></TablixColumn>
+                <TablixColumn><Width>2.30in</Width></TablixColumn>
+                <TablixColumn><Width>0.90in</Width></TablixColumn>
+                <TablixColumn><Width>0.90in</Width></TablixColumn>
+                <TablixColumn><Width>0.90in</Width></TablixColumn>
+                <TablixColumn><Width>0.90in</Width></TablixColumn>
+              </TablixColumns>
+
+              <TablixRows>
+                <!-- ========== HEADER ROW #1 (repeat) ==========
+                     Left: (Logo placeholder), Center: Company Name, Right: empty
+                     You can merge cells by ColSpan already set below. -->
+                <TablixRow>
+                  <Height>0.50in</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Hdr1_Logo">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs><Paragraph><TextRuns><TextRun>
+                            <Value>LOGO</Value>
+                          </TextRun></TextRuns></Paragraph></Paragraphs>
+                          <Style>
+                            <PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop><PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Hdr1_CompanyName">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs><Paragraph><TextRuns><TextRun>
+                            <Value>COMPANY NAME (Center)</Value>
+                          </TextRun></TextRuns>
+                          <Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
+                          <Style>
+                            <PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop><PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                        <ColSpan>5</ColSpan>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Hdr1_RightBlank">
+                          <CanGrow>true</CanGrow><KeepTogether>true</KeepTogether>
+                          <Paragraphs><Paragraph><TextRuns><TextRun><Value></Value></TextRun></TextRuns></Paragraph></Paragraphs>
+                          <Style />
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <!-- because of ColSpan above, we must supply 7 cells total; the extra
+                         cells are auto-consumed by the ColSpan and the remaining “empty”
+                         cells are represented by empty TablixCell nodes -->
+                    <TablixCell /><TablixCell /><TablixCell /><TablixCell />
+                  </TablixCells>
+                </TablixRow>
+
+                <!-- ========== HEADER ROW #2 (repeat): INVOICE title centered ========== -->
+                <TablixRow>
+                  <Height>0.30in</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Hdr2_Title">
+                          <CanGrow>true</CanGrow><KeepTogether>true</KeepTogether>
+                          <Paragraphs><Paragraph><TextRuns><TextRun>
+                            <Value>INVOICE</Value>
+                          </TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
+                          <Style>
+                            <PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop><PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                        <ColSpan>7</ColSpan>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell /><TablixCell /><TablixCell /><TablixCell /><TablixCell /><TablixCell />
+                  </TablixCells>
+                </TablixRow>
+
+                <!-- ========== HEADER ROW #3 (repeat): Exporter block (full width) ========== -->
+                <TablixRow>
+                  <Height>0.70in</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Hdr3_ExporterBlock">
+                          <CanGrow>true</CanGrow><KeepTogether>true</KeepTogether>
+                          <Paragraphs><Paragraph><TextRuns><TextRun>
+                            <Value>Exporter : (put your multiline address here)</Value>
+                          </TextRun></TextRuns></Paragraph></Paragraphs>
+                          <Style>
+                            <PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop><PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                        <ColSpan>7</ColSpan>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell /><TablixCell /><TablixCell /><TablixCell /><TablixCell /><TablixCell />
+                  </TablixCells>
+                </TablixRow>
+
+                <!-- ========== HEADER ROW #4 (repeat): Consignee (left) + Delivery (right) ========== -->
+                <TablixRow>
+                  <Height>0.80in</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Hdr4_Consignee">
+                          <CanGrow>true</CanGrow><KeepTogether>true</KeepTogether>
+                          <Paragraphs><Paragraph><TextRuns><TextRun>
+                            <Value>Consignee : (put consignee address here)</Value>
+                          </TextRun></TextRuns></Paragraph></Paragraphs>
+                          <Style>
+                            <PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop><PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                        <ColSpan>3</ColSpan>
+                      </CellContents>
+                    </TablixCell>
+
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Hdr4_DeliveryAddress">
+                          <CanGrow>true</CanGrow><KeepTogether>true</KeepTogether>
+                          <Paragraphs><Paragraph><TextRuns><TextRun>
+                            <Value>Delivery Address : (put delivery address here)</Value>
+                          </TextRun></TextRuns></Paragraph></Paragraphs>
+                          <Style>
+                            <PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop><PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                        <ColSpan>4</ColSpan>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell /><TablixCell />
+                  </TablixCells>
+                </TablixRow>
+
+                <!-- ========== HEADER ROW #5 (repeat): THE “Textbox180” HEADINGS ROW ========== -->
+                <TablixRow>
+                  <Height>0.35in</Height>
+                  <TablixCells>
+                    <TablixCell><CellContents><Textbox Name="Hdr5_H180_1"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether>
+                      <Paragraphs><Paragraph><TextRuns><TextRun><Value>Marks &amp; Nos. / Container No.</Value></TextRun></TextRuns></Paragraph></Paragraphs>
+                      <Style><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>2pt</PaddingTop><PaddingBottom>2pt</PaddingBottom></Style>
+                    </Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="Hdr5_H180_2"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether>
+                      <Paragraphs><Paragraph><TextRuns><TextRun><Value>No. &amp; Kind of Pkgs.</Value></TextRun></TextRuns></Paragraph></Paragraphs>
+                      <Style />
+                    </Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="Hdr5_H180_3"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether>
+                      <Paragraphs><Paragraph><TextRuns><TextRun><Value>PO No. &amp; Item No.</Value></TextRun></TextRuns></Paragraph></Paragraphs>
+                      <Style />
+                    </Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="Hdr5_H180_4"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether>
+                      <Paragraphs><Paragraph><TextRuns><TextRun><Value>Description of Goods</Value></TextRun></TextRuns></Paragraph></Paragraphs>
+                      <Style />
+                    </Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="Hdr5_H180_5"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether>
+                      <Paragraphs><Paragraph><TextRuns><TextRun><Value>Qty</Value></TextRun></TextRuns></Paragraph></Paragraphs>
+                      <Style />
+                    </Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="Hdr5_H180_6"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether>
+                      <Paragraphs><Paragraph><TextRuns><TextRun><Value>Unit Rate (INR)</Value></TextRun></TextRuns></Paragraph></Paragraphs>
+                      <Style />
+                    </Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="Hdr5_H180_7"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether>
+                      <Paragraphs><Paragraph><TextRuns><TextRun><Value>Amount (INR)</Value></TextRun></TextRuns></Paragraph></Paragraphs>
+                      <Style />
+                    </Textbox></CellContents></TablixCell>
+                  </TablixCells>
+                </TablixRow>
+
+                <!-- ========== DETAIL ROW (non-repeating) ========== -->
+                <TablixRow>
+                  <Height>0.25in</Height>
+                  <TablixCells>
+                    <TablixCell><CellContents><Textbox Name="Dtl_Marks"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether><Paragraphs><Paragraph><TextRuns><TextRun><Value></Value></TextRun></TextRuns></Paragraph></Paragraphs><Style /></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="Dtl_Pkgs"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether><Paragraphs><Paragraph><TextRuns><TextRun><Value></Value></TextRun></TextRuns></Paragraph></Paragraphs><Style /></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="Dtl_Item"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!ItemNo.Value</Value></TextRun></TextRuns></Paragraph></Paragraphs><Style /></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="Dtl_Desc"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!Description.Value</Value></TextRun></TextRuns></Paragraph></Paragraphs><Style /></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="Dtl_Qty"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!Quantity.Value</Value></TextRun></TextRuns></Paragraph></Paragraphs><Style /></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="Dtl_Rate"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!UnitPrice.Value</Value></TextRun></TextRuns></Paragraph></Paragraphs><Style /></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="Dtl_Amount"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!LineAmount.Value</Value></TextRun></TextRuns></Paragraph></Paragraphs><Style /></Textbox></CellContents></TablixCell>
+                  </TablixCells>
+                </TablixRow>
+
+                <!-- ========== TOTALS ROW (non-repeating) ========== -->
+                <TablixRow>
+                  <Height>0.30in</Height>
+                  <TablixCells>
+                    <TablixCell /><TablixCell />
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Tot_Label">
+                          <CanGrow>true</CanGrow><KeepTogether>true</KeepTogether>
+                          <Paragraphs><Paragraph><TextRuns><TextRun><Value>Total</Value></TextRun></TextRuns></Paragraph></Paragraphs>
+                          <Style><TextAlign>Right</TextAlign></Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell />

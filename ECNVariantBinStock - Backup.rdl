@@ -1,0 +1,271 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2008/01/reportdefinition"
+        xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <rd:ReportUnitType>Mm</rd:ReportUnitType>
+  <rd:ReportID>7f6f9e5b-3d66-4b2f-9a2c-0fd2a4a1b321</rd:ReportID>
+  <AutoRefresh>0</AutoRefresh>
+
+  <!-- Business Central provides its implicit data source; keep a stub named DataSource -->
+  <DataSources>
+    <DataSource Name="DataSource">
+      <rd:DataSourceID>c1b6f0a9-0d4d-4f71-9a2b-2d5a3b8d2f09</rd:DataSourceID>
+      <DataSourceReference>DataSource</DataSourceReference>
+    </DataSource>
+  </DataSources>
+
+  <!-- Field names must match AL column names -->
+  <DataSets>
+    <DataSet Name="DataSet_Result">
+      <Fields>
+        <Field Name="ItemNo"><DataField>ItemNo</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="ItemDescription"><DataField>ItemDescription</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="RevisionCode"><DataField>RevisionCode</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="LocationCode"><DataField>LocationCode</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="BinCode"><DataField>BinCode</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="QtyBase"><DataField>QtyBase</DataField><rd:TypeName>System.Decimal</rd:TypeName></Field>
+      </Fields>
+      <Query>
+        <DataSourceName>DataSource</DataSourceName>
+        <CommandText />
+      </Query>
+    </DataSet>
+  </DataSets>
+
+  <Body>
+    <ReportItems>
+
+      <!-- Title -->
+      <Textbox Name="Title">
+        <Top>0mm</Top><Left>0mm</Left><Width>260mm</Width><Height>8mm</Height>
+        <Style>
+          <FontSize>14pt</FontSize>
+          <FontWeight>Bold</FontWeight>
+        </Style>
+        <Paragraphs>
+          <Paragraph>
+            <TextRuns>
+              <TextRun>
+                <Value>ECN Variant Bin Stock</Value>
+              </TextRun>
+            </TextRuns>
+          </Paragraph>
+        </Paragraphs>
+      </Textbox>
+
+      <!-- Subtitle -->
+      <Textbox Name="SubTitle">
+        <Top>9mm</Top><Left>0mm</Left><Width>260mm</Width><Height>6mm</Height>
+        <Style>
+          <FontSize>10pt</FontSize>
+          <Color>#555555</Color>
+        </Style>
+        <Paragraphs>
+          <Paragraph>
+            <TextRuns>
+              <TextRun>
+                <Value>Item / Revision vs. Bin Matrix</Value>
+              </TextRun>
+            </TextRuns>
+          </Paragraph>
+        </Paragraphs>
+      </Textbox>
+
+      <!-- Matrix (Tablix) -->
+      <Tablix Name="Matrix">
+        <Top>18mm</Top><Left>0mm</Left><Width>260mm</Width><Height>20mm</Height>
+        <DataSetName>DataSet_Result</DataSetName>
+
+        <TablixBody>
+          <TablixColumns>
+            <!-- Row header column -->
+            <TablixColumn><Width>70mm</Width></TablixColumn>
+            <!-- Dynamic Bin Code columns -->
+            <TablixColumn><Width>25mm</Width></TablixColumn>
+          </TablixColumns>
+
+          <TablixRows>
+            <!-- Column header row -->
+            <TablixRow>
+              <Height>7mm</Height>
+              <TablixCells>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="HdrRowLabel">
+                      <Style>
+                        <FontWeight>Bold</FontWeight>
+                        <BackgroundColor>#EFEFEF</BackgroundColor>
+                        <Border><Style>Solid</Style></Border>
+                      </Style>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>Item / Revision</Value>
+                              <Style />
+                            </TextRun>
+                          </TextRuns>
+                        </Paragraph>
+                      </Paragraphs>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <!-- Will render current BinCode for the dynamic column -->
+                    <Textbox Name="HdrBinCode">
+                      <Style>
+                        <FontWeight>Bold</FontWeight>
+                        <BackgroundColor>#EFEFEF</BackgroundColor>
+                        <Border><Style>Solid</Style></Border>
+                      </Style>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>=Fields!BinCode.Value</Value>
+                              <Style />
+                            </TextRun>
+                          </TextRuns>
+                        </Paragraph>
+                      </Paragraphs>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+              </TablixCells>
+            </TablixRow>
+
+            <!-- Data row -->
+            <TablixRow>
+              <Height>6.5mm</Height>
+              <TablixCells>
+                <!-- Row header: Item + Revision (+ optional Description) -->
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Row_Item_Revision">
+                      <Style>
+                        <Border><Style>Solid</Style></Border>
+                      </Style>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>=Fields!ItemNo.Value &amp; " - " &amp; Fields!RevisionCode.Value &amp; IIF(Len(Fields!ItemDescription.Value)&gt;0, " (" &amp; Fields!ItemDescription.Value &amp; ")", "")</Value>
+                              <Style />
+                            </TextRun>
+                          </TextRuns>
+                        </Paragraph>
+                      </Paragraphs>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+
+                <!-- Quantity cell -->
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="QtyCell">
+                      <Style>
+                        <TextAlign>Right</TextAlign>
+                        <Border><Style>Solid</Style></Border>
+                      </Style>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>=Sum(Fields!QtyBase.Value)</Value>
+                              <Style />
+                            </TextRun>
+                          </TextRuns>
+                        </Paragraph>
+                      </Paragraphs>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+              </TablixCells>
+            </TablixRow>
+          </TablixRows>
+        </TablixBody>
+
+        <!-- Dynamic column group on BinCode -->
+        <TablixColumnHierarchy>
+          <TablixMembers>
+            <TablixMember /> <!-- Static column: row header -->
+            <TablixMember>
+              <Group Name="BinCodeGroup">
+                <GroupExpressions>
+                  <GroupExpression>=Fields!BinCode.Value</GroupExpression>
+                </GroupExpressions>
+              </Group>
+              <SortExpressions>
+                <SortExpression><Value>=Fields!BinCode.Value</Value></SortExpression>
+              </SortExpressions>
+            </TablixMember>
+          </TablixMembers>
+        </TablixColumnHierarchy>
+
+        <!-- Row groups: ItemNo -> RevisionCode -->
+        <TablixRowHierarchy>
+          <TablixMembers>
+            <TablixMember>
+              <Group Name="ItemNoGroup">
+                <GroupExpressions>
+                  <GroupExpression>=Fields!ItemNo.Value</GroupExpression>
+                </GroupExpressions>
+              </Group>
+              <SortExpressions>
+                <SortExpression><Value>=Fields!ItemNo.Value</Value></SortExpression>
+              </SortExpressions>
+              <TablixMembers>
+                <TablixMember>
+                  <Group Name="RevisionGroup">
+                    <GroupExpressions>
+                      <GroupExpression>=Fields!RevisionCode.Value</GroupExpression>
+                    </GroupExpressions>
+                  </Group>
+                  <SortExpressions>
+                    <SortExpression><Value>=Fields!RevisionCode.Value</Value></SortExpression>
+                  </SortExpressions>
+                </TablixMember>
+              </TablixMembers>
+            </TablixMember>
+          </TablixMembers>
+        </TablixRowHierarchy>
+
+        <Style><Border><Style>None</Style></Border></Style>
+      </Tablix>
+
+      <!-- Footer -->
+      <Textbox Name="Footer">
+        <Top>45mm</Top><Left>0mm</Left><Width>260mm</Width><Height>6mm</Height>
+        <Style>
+          <TextAlign>Right</TextAlign>
+          <Color>#777777</Color>
+          <FontSize>8pt</FontSize>
+        </Style>
+        <Paragraphs>
+          <Paragraph>
+            <TextRuns>
+              <TextRun>
+                <Value>= "Page " &amp; Globals!PageNumber &amp; " of " &amp; Globals!TotalPages</Value>
+                <Style />
+              </TextRun>
+            </TextRuns>
+          </Paragraph>
+        </Paragraphs>
+      </Textbox>
+
+    </ReportItems>
+    <Height>55mm</Height>
+  </Body>
+
+  <Width>260mm</Width>
+  <Page>
+    <PageHeight>297mm</PageHeight>
+    <PageWidth>210mm</PageWidth>
+    <LeftMargin>10mm</LeftMargin>
+    <RightMargin>10mm</RightMargin>
+    <TopMargin>10mm</TopMargin>
+    <BottomMargin>10mm</BottomMargin>
+  </Page>
+
+  <Language>en-US</Language>
+</Report>
